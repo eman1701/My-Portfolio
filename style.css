@@ -14,7 +14,6 @@ body{
 #header{
     width: 100%;
     height: 100vh;
-    background-image: url(./images/background.png);
     background-size: cover;
 }
 .navbar{
@@ -70,7 +69,7 @@ nav ul li a:hover::after{
    width: 100%;
 }
 .header-text{
-    margin-top: 20%;
+    margin-top: 0;
     font-size: 30px;
 }
 .header-text h1{
@@ -215,7 +214,7 @@ animation: myAnimation 2s ease 0s infinite normal none;
 }
 
 /* project Section */
-#project{
+#projects{
     padding: 50px 0;
 }
 .work-list{
@@ -356,11 +355,6 @@ form .btn2{
     font-weight: 300;
     margin-top: 20px;
 }
-.formMessage{
-    align-items: center;
-    font-weight: bold;
-    font-size: 20px;
-}
 .copyright i{
     color: #9D00FF;
 }
@@ -431,65 +425,72 @@ nav .fa-solid{
 
  /*CSS for Small screen */
  @media only screen and (max-width: 600px){
-    #header{
-        background-image: url(./images/background_2-removebg-preview.png);
+     #header > .container{
+         flex-direction: column;
+         justify-content: center;
     }
-    .header-text{
-        margin-top: 100%;
-        font-size: 16px;
+
+     .header-text{
+         margin-top: 100%;
+         font-size: 16px;
+         text-align: center;
+     }
+     .header-text h1{
+         size: 30px;
+         text-align: center;
+     }
+     #text {
+         text-align: center;
+     }
+     nav .fa-solid{
+         display: block;
+         font-size: 25px;
+     }
+     nav ul{
+         background: #9D00FF;
+         position: fixed;
+         top: 0;
+         right: -200px;
+         width: 200px;
+         height: 100vh;
+         padding-top: 50px;
+         /* margin-right: 50px; */
+         z-index: 2;
+         transition: right 0.5s;
     }
-    .header-text h1{
-        size: 30px;
-    }
-    nav .fa-solid{
-        display: block;
-        font-size: 25px;
-    }
-    nav ul{
-        background: #9D00FF;
-        position: fixed;
-        top: 0;
-        right: -200px;
-        width: 200px;
-        height: 100vh;
-        padding-top: 50px;
-        /* margin-right: 50px; */
-        z-index: 2;
-        transition: right 0.5s;
-    }
-    nav ul li {
-        display: block;
-        margin: 25px;
-    }
-    nav ul .fa-solid{
-        position: absolute;
-        top: 25px;
-        left: 25px;
-        cursor: pointer;
-    }
-    .title{
-        font-size: 40px;
-    }
-  .about-col-1, .about-col-2{
-      flex-basis: 100%;
+     nav ul li {
+         display: block;
+         margin: 25px;
+     }
+     nav ul .fa-solid{
+         position: absolute;
+         top: 25px;
+         left: 25px;
+         cursor: pointer;
+     }
+     .title{
+         font-size: 40px;
+     }
+   .about-col-1, .about-col-2{
+       flex-basis: 100%;
   }
-  .about-col-1{
-    margin-bottom: 30px;
+   .about-col-1{
+     margin-bottom: 30px;
   }
-  .about-col-2{
+   .about-col-2{
     font-size: 14px;
   }
-  .tab-links{
-   font-size: 16px;
-   margin-right: 20px;
+   .tab-links{
+    font-size: 16px;
+    margin-right: 20px;
+   }
+   .contact-left, .contact-right{
+     flex-basis: 100%;
+   }
+   .copyright{
+     font-size: 14px;
+   }
   }
-  .contact-left, .contact-right{
-    flex-basis: 100%;
-  }
-  .copyright{
-    font-size: 14px;
-  }
- }
  .hero-img{
   position: absolute;
   right: 100px;
@@ -499,4 +500,341 @@ nav .fa-solid{
 .profile-img{
   width: 350px;
   border-radius: 20px;
+}
+
+img{
+    max-width: 100%;
+    height: auto;
+}
+
+.container{
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: 10px clamp(16px, 5vw, 48px);
+}
+
+#header{
+    position: relative;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    background-image: radial-gradient(ellipse at 50% 45%, rgba(80, 0, 120, 0.2), transparent 60%);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+#header > .container{
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 100vh;
+    min-height: 100svh;
+    gap: clamp(24px, 4vw, 60px);
+    padding: 30px clamp(16px, 5vw, 48px) 40px;
+}
+
+.navbar{
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    width: 100%;
+    padding: 10px 10%;
+    cursor: default;
+}
+
+.logo{
+    width: auto;
+    font-size: 30px;
+    white-space: nowrap;
+}
+
+nav ul{
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 2vw, 26px);
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li{
+    margin: 0;
+}
+
+nav ul li a{
+    font-size: clamp(15px, 1.3vw, 18px);
+}
+
+.header-text{
+    width: 100%;
+    max-width: 650px;
+    margin: 0;
+    padding: 0;
+    font-size: clamp(16px, 2.5vw, 30px);
+    text-align: left;
+    flex: 1 1 50%;
+    margin-top: -20px;
+}
+
+.header-text h1{
+    margin-top: 14px;
+    font-size: clamp(30px, 3.3vw, 44px);
+    line-height: 1.25;
+    text-align: left;
+}
+
+#text{
+    min-height: 1.3em;
+    margin: 0;
+    color: #9D00FF;
+    font-size: clamp(18px, 2vw, 26px);
+    line-height: 1.3;
+    text-align: left;
+}
+
+.hero-img{
+    position: static;
+    align-self: center;
+    margin: 0;
+    flex: 1 1 40%;
+    display: flex;
+    justify-content: center;
+    margin-top: 60px;
+}
+
+.profile-img{
+    display: block;
+    width: clamp(220px, 29vw, 350px);
+    height: auto;
+    margin-inline: 0;
+    margin-top: 0;
+}
+
+#about,
+#services,
+#projects,
+#contact{
+    padding-block: clamp(36px, 6vw, 80px);
+}
+
+.title{
+    font-size: clamp(36px, 5vw, 60px);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+.row{
+    row-gap: 24px;
+}
+
+.about-col-1{
+    flex-basis: 35%;
+}
+
+.about-col-2{
+    flex-basis: 60%;
+    min-width: 0;
+}
+
+.services-list,
+.work-list{
+    gap: clamp(16px, 3vw, 40px);
+}
+
+.services-list > div{
+    min-width: 0;
+    padding: clamp(20px, 3vw, 40px);
+}
+
+.service-icon{
+    margin-bottom: 20px;
+    color: #9D00FF;
+    font-size: clamp(42px, 5vw, 64px);
+}
+
+.work img{
+    height: auto;
+}
+
+.quote{
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.contact-left,
+.contact-right{
+    flex-basis: calc(50% - 12px);
+    min-width: 0;
+}
+
+form input,
+form textarea{
+    font-size: 16px;
+}
+
+@media (max-width: 900px){
+    nav ul{
+        gap: 12px;
+    }
+
+    nav ul li a{
+        font-size: 15px;
+    }
+
+    .about-col-1{
+        flex-basis: 38%;
+    }
+
+    .about-col-2{
+        flex-basis: 58%;
+    }
+}
+
+@media (max-width: 800px){
+    #header > .container{
+        padding-top: 72px;
+    }
+
+    nav .fa-solid{
+        display: block;
+        font-size: 25px;
+        cursor: pointer;
+    }
+
+    nav ul{
+        position: fixed;
+        top: 0;
+        right: -200px;
+        z-index: 5;
+        display: flex;
+        width: 200px;
+        height: 100vh;
+        height: 100svh;
+        padding: 64px 24px 24px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+        background: #9D00FF;
+        transition: right 0.35s ease;
+    }
+
+    nav ul li a{
+        font-size: 17px;
+    }
+
+    nav ul .fa-solid{
+        position: absolute;
+        top: 22px;
+        left: 24px;
+    }
+
+    .header-text{
+        width: 100%;
+        max-width: none;
+        margin: 34px auto 0;
+        padding: 0;
+        text-align: center;
+    }
+
+    .header-text h1{
+        font-size: clamp(28px, 5.5vw, 40px);
+    }
+
+    .hero-img{
+        align-self: center;
+        margin-top: 28px;
+    }
+
+    .profile-img{
+        width: clamp(200px, 44vw, 300px);
+    }
+
+    .about-col-1,
+    .about-col-2{
+        flex-basis: 100%;
+    }
+
+    .about-col-1{
+        margin-bottom: 12px;
+    }
+
+    .about-col-1 img{
+        display: block;
+        width: min(100%, 380px);
+        margin-inline: auto;
+    }
+
+    .about-col-2{
+        font-size: 15px;
+    }
+
+    .tab-title{
+        flex-wrap: wrap;
+        gap: 14px 22px;
+    }
+
+    .tab-links{
+        margin-right: 0;
+    }
+
+    .contact-left,
+    .contact-right{
+        flex-basis: 100%;
+    }
+}
+
+@media (max-width: 480px){
+    #header{
+        background-image: radial-gradient(ellipse at 50% 40%, rgba(80, 0, 120, 0.2), transparent 65%);
+    }
+
+    #header > .container{
+        padding: 68px 18px 32px;
+    }
+
+    .header-text{
+        margin-top: 22px;
+    }
+
+    .header-text h1{
+        font-size: 28px;
+    }
+
+    .profile-img{
+        width: min(72vw, 260px);
+    }
+
+    .title{
+        font-size: 34px;
+    }
+
+    .tab-title{
+        gap: 12px 18px;
+        margin-bottom: 28px;
+    }
+
+    .tab-links{
+        font-size: 15px;
+    }
+
+    .services-list,
+    .work-list{
+        grid-template-columns: 1fr;
+    }
+
+    .services-list > div{
+        padding: 22px;
+    }
+
+    form .btn2{
+        padding-inline: 32px;
+    }
+
+    .copyright{
+        font-size: 13px;
+    }
 }

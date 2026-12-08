@@ -30,7 +30,7 @@
                     <li><a href="index.html">Home</a></li>
                     <li><a href="#about">About</a></li>
                     <li><a href="#services">Services</a></li>
-                    <li><a href="#project">Projects</a></li>
+                    <li><a href="#projects">Projects</a></li>
                     <li><a href="#contact">Contact</a></li>
 
                     <i class="fa-solid fa-xmark" onclick="closemenu()"></i>
@@ -41,7 +41,53 @@
 
 
             <div class="myfont header-text">
-                <p> <span style="color: #9D00FF;; font-weight: bold;"> FRONTEND DEVELOPER.</span> </p>
+                <!-- <p> <span style="color: #9D00FF;; font-weight: bold;"> FRONTEND DEVELOPER.</span> </p> -->
+
+<h1 id="text"></h1>
+
+<script>
+  const phrases = [
+    "FRONTEND DEVELOPER.",
+    "CONTENT CREATOR.",
+    "COMPUTER SCIENCE STUDENT."
+  ];
+
+  let phraseIndex = 0;
+  let letterIndex = 0;
+  let deleting = false;
+
+  function typeEffect() {
+    const currentText = phrases[phraseIndex];
+    const textElement = document.getElementById("text");
+
+    if (!deleting) {
+      textElement.textContent = currentText.slice(0, letterIndex + 1);
+      letterIndex++;
+
+      if (letterIndex === currentText.length) {
+        deleting = true;
+        setTimeout(typeEffect, 900);
+        return;
+      }
+    } else {
+      textElement.textContent = currentText.slice(0, letterIndex - 1);
+      letterIndex--;
+
+      if (letterIndex === 0) {
+        deleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+      }
+    }
+
+    const speed = deleting ? 60 : 100;
+    setTimeout(typeEffect, speed);
+  }
+
+  typeEffect();
+</script>
+
+
+
                 <h1>I'm<span style="color: #9D00FF;; font-weight: bold;"> Eman</span>,
                     <br>
                     My ambition is to become
@@ -63,7 +109,8 @@
                     <img src="./eman.jpeg">
                 </div>
                 <div class="about-col-2">
-                    <h1 class="title" style=broadway` size="7">About Me</h1>
+                    <h1 class="title">About Me</h1>
+                    <br>
                     <p>
                         I am a passionate web developer with a strong interest in building engaging, responsive, and
                         user-friendly websites. My journey in web development began with learning technologies such as
@@ -80,9 +127,9 @@
                     </p>
 
                     <div class="tab-title">
-                        <p class="tab-links active-link" onclick="opentab('skills')">Skills</p>
-                        <p class="tab-links" onclick="opentab('experience')">Experience</p>
-                        <p class="tab-links" onclick="opentab('education')">Education</p>
+                        <p class="tab-links active-link" onclick="opentab(event, 'skills')">Skills</p>
+                        <p class="tab-links" onclick="opentab(event, 'experience')">Experience</p>
+                        <p class="tab-links" onclick="opentab(event, 'education')">Education</p>
                     </div>
 
                     <!-- Skill Section -->
@@ -166,7 +213,20 @@
                                     2025</span><br>Research Intern at The Citizens Foundation in the Research,
                                 Evaluation, Assessment and Learning (REAL) Department. (On-site)
                             </li>
+                        </ul>
 
+                          <ul>
+                            <li>
+                                <span style="color: #9D00FF; font-weight: bold;">
+                                    2026</span><br>Frontend Developer Intern at Code Alpha. (Remote)
+                            </li>
+                        </ul>
+
+                         <ul>
+                            <li>
+                                <span style="color: #9D00FF; font-weight: bold;">
+                                    2026</span><br>Frontend Developer Intern at Code Alpha. (Remote)
+                            </li>
                         </ul>
                     </div>
 
@@ -195,10 +255,12 @@
         </div>
     </div>
 
+    <br>
      <!-- Blog -->
-    <div id="project" class="section">
+    <div id="blog" class="section">
         <div class="container">
             <h1 class="title">BLOG</h1>
+            <br>
             <p class="quote">My name is Eman Imran, and I am a 16-year-old Computer Science student currently completing
                 my Intermediate studies. I am also pursuing a Web and App Development course at Saylani Mass IT Training
                 (SMIT) to further strengthen my technical skills. I have hands-on experience in HTML, CSS,
@@ -208,14 +270,14 @@
         </div>
     </div>
 
-
+<br>
     <!-- Services Section -->
     <div id="services" class="section">
         <div class="container">
             <h1 class="title">MY SERVICES</h1>
             <div class="services-list">
                 <div>
-                    <img src="./images/Web icon.png">
+                    <i class="fa-solid fa-pen-ruler service-icon" aria-hidden="true"></i>
                     <h2>Web Design</h2>
                     <p>Web design is the process of creating visually appealing and user-friendly websites.It focuses on
                         layout, colors, typography, and overall user experience. </p>
@@ -223,7 +285,7 @@
                 </div>
 
                 <div>
-                    <img src="./images/UI icon.png">
+                    <i class="fa-solid fa-object-group service-icon" aria-hidden="true"></i>
                     <h2>UI/UX Design</h2>
                     <p> UI/UX design focuses on creating intuitive and engaging user interfaces and experiences. It
                         involves understanding designing wireframes, and developing. </p>
@@ -231,7 +293,7 @@
                 </div>
 
                 <div>
-                    <img src="./images/app icon.png">
+                    <i class="fa-solid fa-mobile-screen-button service-icon" aria-hidden="true"></i>
                     <h2>App Design</h2>
                     <p>App design involves creating user interfaces and experiences for mobile applications. It focuses
                         on usability, functionality, and visual appeal to ensure a seamless user experience across
@@ -242,9 +304,8 @@
         </div>
     </div>
 
-
     <!-- Project Section -->
-    <div id="project" class="section">
+    <div id="projects" class="section">
         <div class="container">
             <h1 class="title">PROJECTS</h1>
             <div class="work-list">
@@ -332,20 +393,23 @@
             </div>
         </div>
     </div>
-
+<br>
     <!-- Testimonials -->
-    <div id="project" class="section">
+    <div id="testimonials" class="section">
         <div class="container">
             <h1 class="title">TESTIMONIALS</h1>
+            <br>
             <blockquote class="quote">Highly motivated developer with a strong eye for clean and efficient design.</blockquote>
+            <br>
             <blockquote class="quote">Demonstrates excellent problem-solving skills and a commitment to delivering quality work.</blockquote>
         </div>
     </div>
-
+<br><br><br><br>
     <!-- Achievements -->
-    <div id="project" class="section">
+    <div id="achievements" class="section">
         <div class="container">
             <h1 class="title">ACHIEVEMENTS</h1>
+            <br>
             <div class="work-list">
                 <div class="work">
                     <img src="./nastp.jpeg">
@@ -366,7 +430,7 @@
                     </div>
                 </div>
                   <div class="work">
-                    <img src="./cisco css.jpeg">
+                    <img src="./cisco csss.jpeg">
                     <div class="layer">
                         <h3>Cisco CSS Certificate</h3>
                     </div>
@@ -377,11 +441,17 @@
                         <h3>The Citizens Foundation Internship Certificate</h3>
                     </div>
                 </div>
+                <div class="work">
+                    <img src="./fdmun ba certificate.png">
+                    <div class="layer">
+                        <h3>Future Diplomats Model United Nations Director Brand Ambassadors Certificate</h3>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
-
+<br><br>
     <!-- contact section -->
     <div id="contact" class="section">
         <div class="container">
@@ -401,7 +471,7 @@
                         </a>
                     </div>
 
-                    <a href="./Web Developer.pdf" class="btn btn2" download>Download CV</a>
+                    <a href="./Eman Imran Updated CV.jpg " class="btn btn2" download>Download CV</a>
 
                 </div>
 
@@ -413,7 +483,6 @@
                         <button type="submit" class="btn btn2">Submit</button>
                     </form>
                 </div>
-                <div id="formMessage" class="formMessage"></div>
             </div>
         </div>
 
@@ -445,12 +514,11 @@
             });
         });
     </script>
-
     <script>
         var tablinks = document.getElementsByClassName('tab-links');
         var tabcontents = document.getElementsByClassName('tab-contents');
 
-        function opentab(tabname) {
+        function opentab(event, tabname) {
             for (tablink of tablinks) {
                 tablink.classList.remove("active-link");
             }
@@ -471,43 +539,6 @@
         function closemenu() {
             sidemenu.style.right = "-200px";
         }
-    </script>
-
-    <script>
-
-        //form fill
-        const contactForm = document.getElementById("contactForm");
-
-        contactForm.addEventListener("submit", (e) => {
-            e.preventDefault(); // prevent page reload
-            // Show SweetAlert2 popup
-            Swal.fire({
-                icon: 'success',
-                title: 'Message Sent!',
-                text: '✅ Your message has been sent successfully!',
-                confirmButtonColor: '#ec4899',
-                timer: 2500,
-                timerProgressBar: true
-            });
-
-            contactForm.reset(); // reset form fields
-        });
-
-
-        //form message
-        let form = document.getElementById("contact");
-        let formMessage = document.getElementById("formMessage");
-        let submitBtn = document.getElementById("message");
-
-        form.addEventListener("submit", (e) => {
-            e.preventDefault();
-            formMessage.style.color = "#9D00FF";
-            formMessage.style.fontWeight = "bold";
-
-            formMessage.innerText = "✅ Your message has been sent successfully!";
-            form.reset();
-        });
-
     </script>
 
     <script>
